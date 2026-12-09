@@ -1,0 +1,17 @@
+@font-face {
+  font-family: crystal_universe;
+  src: url("./crystal_universe/CrystalUniverse-Regular.otf") format("otf");
+  font-weight: 600;
+}
+
+.container {
+  height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+
+  .my-name {
+    font-family: crystal_universe;
+    font-size: 5rem;
+  }
+}
