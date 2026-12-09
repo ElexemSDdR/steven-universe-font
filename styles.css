@@ -1,6 +1,14 @@
+:root {
+  --primary: #fffcd7;
+  --secondary: #f5f2a8;
+  --terciary: #ffdd4f;
+  --border: #f04937;
+  --shadow: #9c8fc4;
+}
+
 @font-face {
-  font-family: "CrystalUniverse";
-  src: url(.\crystal_universe\CrystalUniverse.ttf);
+  font-family: CrystalUniverse;
+  src: url(CrystalUniverse.ttf);
 }
 
 .container {
@@ -10,7 +18,62 @@
   place-items: center;
 
   .my-name {
-    font-family: "CrystalUniverse";
-    font-size: 5rem;
+    position: relative;
+    margin: 0;
+    font-family:
+      "TU_FUENTE_AQUI", sans-serif; /* Reemplazá por el nombre de tu @font-face */
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    z-index: 1;
+
+    /* 1. Relleno crema con banda diagonal cálida (similar al brillo del logo) */
+    background: linear-gradient(
+      118deg,
+      #fffbe0 0%,
+      #fff7c2 42%,
+      #ffe066 43%,
+      #ffd43b 56%,
+      #fff8cc 57%,
+      #fffbe0 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    /* 2. Extrusión escalonada (lila -> rojo coral) + sombra exterior */
+    text-shadow:
+    /* Capa lila / lavanda */
+      1px 1px 0 #9b8ec4,
+      2px 2px 0 #9b8ec4,
+      3px 3px 0 #9b8ec4,
+      4px 4px 0 #9b8ec4,
+      5px 5px 0 #9b8ec4,
+      6px 6px 0 #9b8ec4,
+      7px 7px 0 #9b8ec4,
+      /* Capa rojo coral */ 8px 8px 0 #f04e37,
+      9px 9px 0 #f04e37,
+      10px 10px 0 #f04e37,
+      11px 11px 0 #f04e37,
+      12px 12px 0 #f04e37,
+      13px 13px 0 #f04e37,
+      14px 14px 0 #f04e37,
+      /* Sombra suave final */ 16px 18px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  /* 3. Contorno exterior rojo uniforme alrededor de las letras */
+  .su-logo::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    color: transparent;
+    -webkit-text-stroke: 10px #f04e37;
+    text-shadow:
+      7px 7px 0 #9b8ec4,
+      14px 14px 0 #f04e37;
+    pointer-events: none;
   }
 }
