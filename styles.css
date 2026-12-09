@@ -1,7 +1,6 @@
 @font-face {
-  font-family: crystal_universe;
-  src: url("./crystal_universe/CrystalUniverse-Regular.otf") format("otf");
-  font-weight: 600;
+  font-family: "CrystalUniverse";
+  src: url(.\crystal_universe\CrystalUniverse.ttf);
 }
 
 .container {
@@ -11,7 +10,7 @@
   place-items: center;
 
   .my-name {
-    font-family: crystal_universe;
+    font-family: "CrystalUniverse";
     font-size: 5rem;
   }
 }
